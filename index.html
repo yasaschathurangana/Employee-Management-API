@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management | API</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header>
+    <div class="shell bar"><strong class="brand"><i aria-hidden="true">P</i>Peoplebook<span>.</span></strong><span
+        id="mode"></span></div>
+  </header>
+  <main class="shell">
+    <div class="bar heading">
+      <h1>Workforce overview</h1><button id="add" class="primary" disabled>+ Add employee</button>
+    </div>
+    <div class="summary" aria-label="Workforce statistics">
+      <div class="metric featured"><span>Total employees</span><strong id="total">—</strong></div>
+      <div class="metric"><span>Departments</span><strong id="departmentsTotal">—</strong></div>
+      <div class="metric"><span>Permanent employees</span><strong id="permanent">—</strong></div>
+      <div class="metric"><span>Contract employees</span><strong id="contract">—</strong></div>
+    </div>
+    <section aria-labelledby="directoryTitle">
+      <div class="bar section-head">
+        <h2 id="directoryTitle">Employee directory</h2><button id="reload">Refresh</button>
+      </div>
+      <div class="tools">
+        <label>Search employees<input id="search" type="search" placeholder="Name or email" disabled></label>
+        <label>Department<select id="deptFilter" disabled>
+            <option value="">All departments</option>
+          </select></label>
+        <label>Employment type<select id="typeFilter" disabled>
+            <option value="">All types</option>
+          </select></label>
+      </div>
+      <p id="notice" role="status"></p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Employee</th>
+              <th>Department</th>
+              <th>Employment type</th>
+              <th>Profile</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" hidden></p>
+      <div class="bar foot"><span id="count" role="status">Loading employees…</span><button id="reset" hidden>Clear
+          filters</button></div>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="title">
+    <div class="bar">
+      <h2 id="title"></h2><button id="close" aria-label="Close window">Close</button>
+    </div>
+    <div id="details" hidden>
+      <dl id="profile"></dl>
+      <div class="bar"><button id="delete" class="danger">Delete employee</button><button id="edit" class="primary">Edit
+          employee</button></div>
+    </div>
+    <form id="employeeForm" hidden>
+      <div class="grid">
+        <label>Full name (required)<input name="fullName" maxlength="150" required></label>
+        <label>Email (required)<input name="email" type="email" required></label>
+        <label>Phone <input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}"
+            title="Enter 10 digits"></label>
+        <label>Gender<select name="gender">
+            <option value="">Select gender</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Other</option>
+          </select></label>
+        <label>Department<select name="departmentId"></select></label><label>Designation<select name="designationId"
+            disabled></select></label>
+        <label>Date of joining<input name="dateOfJoining" type="date"></label>
+        <label>Employment type<input name="employeeType" list="types"><datalist id="types">
+            <option>Permanent</option>
+            <option>Contract</option>
+            <option>Part-time</option>
+          </datalist></label>
+        <label>Monthly salary<input name="salary" type="number" min="0" step="any"></label>
+      </div><button id="save" class="primary">Save employee</button>
+    </form>
+    <p id="feedback" role="status"></p>
+  </dialog>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+
+</html>
